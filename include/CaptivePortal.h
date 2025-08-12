@@ -1,14 +1,13 @@
 #ifndef CAPTIVE_PORTAL_H
 #define CAPTIVE_PORTAL_H
 
-#include <Arduino.h>
 #include <WiFi.h>
 #include <WebServer.h>
 #include <DNSServer.h>
 
 class CaptivePortal {
 public:
-  void begin(const char* apName, const char* apPassword = "");
+  void begin(const char* apName = "ESP32_AP", const char* apPassword = "");
   void loop();
 
 private:
