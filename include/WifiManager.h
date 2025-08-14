@@ -8,10 +8,13 @@ class WifiManager {
 public:
   void begin();
   bool connectToSavedWifi();
-  void saveCredentials(const String& ssid, const String& password);
+  bool attemptConnection(String& SSID, String& PASSWORD);
+  void changeToSTA();
+  void saveCredentials(const String& SSID, const String& PASSWORD);
   void clearCredentials();
   bool credentialsExist();
-
+  bool checkConnection();
+  
 private:
   Preferences preferences;
   String savedSSID;

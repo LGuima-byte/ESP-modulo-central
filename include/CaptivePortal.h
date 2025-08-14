@@ -7,14 +7,22 @@
 
 class CaptivePortal {
 public:
-  void begin(const char* apName = "ESP32_AP", const char* apPassword = "");
+  void begin(const char* apName = "ESP", const char* apPassword = "");
+  void credentialsInput();
+  void UUIDInput();
   void loop();
+  void end();
+  String SSID = "";
+  String PASSWORD = "";
+  String UUID = "";
 
 private:
   DNSServer dnsServer;
   WebServer server{80};
-  void callbackRoot();
-  void callbackNotFound();
+  void credentialsPage();
+  void UUIDPage();
+  void savePageUUID();
+  void savePageCredentials();
 };
 
 #endif
